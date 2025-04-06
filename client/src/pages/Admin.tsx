@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '@/lib/queryClient';
@@ -12,23 +13,43 @@ const AdminPage = () => {
   const [password, setPassword] = useState('');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  // For this demo, we're using a simple password check
-  // In a real application, you would implement proper authentication
-  const handleAuth = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (password === 'your-new-password-here') {
-      setIsAuthenticated(true);
-      toast({
-        title: 'Authenticated',
-        description: 'Welcome to the admin panel',
+  const authMutation = useMutation({
+    mutationFn: async (password: string) => {
+      const response = await apiRequest({
+        method: 'POST',
+        url: '/api/admin/auth',
+        data: { password }
       });
-    } else {
+      return response;
+    },
+    onSuccess: (data) => {
+      if (data.success) {
+        setIsAuthenticated(true);
+        toast({
+          title: 'Authenticated',
+          description: 'Welcome to the admin panel',
+        });
+      } else {
+        toast({
+          title: 'Authentication Failed',
+          description: 'Invalid password',
+          variant: 'destructive',
+        });
+      }
+    },
+    onError: (error) => {
+      console.error('Authentication error:', error);
       toast({
-        title: 'Authentication Failed',
-        description: 'Invalid password',
+        title: 'Error',
+        description: 'Failed to authenticate',
         variant: 'destructive',
       });
-    }
+    },
+  });
+
+  const handleAuth = (e: React.FormEvent) => {
+    e.preventDefault();
+    authMutation.mutate(password);
   };
 
   // Query to fetch messages
@@ -44,7 +65,6 @@ const AdminPage = () => {
       url: `/api/messages/${id}/read`
     }),
     onSuccess: () => {
-      // Invalidate the messages query to refresh the data
       queryClient.invalidateQueries({ queryKey: ['/api/messages'] });
       toast({
         title: 'Success',
@@ -89,8 +109,16 @@ const AdminPage = () => {
             <button
               type="submit"
               className="w-full py-3 bg-primary text-white rounded-lg font-medium"
+              disabled={authMutation.isPending}
             >
-              Login
+              {authMutation.isPending ? (
+                <span className="flex items-center justify-center">
+                  <FaSpinner className="animate-spin mr-2" />
+                  Authenticating...
+                </span>
+              ) : (
+                'Login'
+              )}
             </button>
           </form>
         </div>
