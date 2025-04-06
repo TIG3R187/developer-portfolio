@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import RobotAnimation from '@/components/RobotAnimation';
+import AuthorImage from '@/components/AuthorImage';
 import SocialLinks from '@/components/SocialLinks';
 import { ChevronDown } from 'lucide-react';
 
@@ -106,7 +106,7 @@ const HeroSection = () => {
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <RobotAnimation />
+            <AuthorImage />
           </motion.div>
         </motion.div>
       </div>

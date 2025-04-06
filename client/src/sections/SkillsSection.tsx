@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import SkillBar from '@/components/SkillBar';
 import { frontendSkills, frameworkSkills, otherSkills } from '@/data/skills';
-import RobotAnimation from '@/components/RobotAnimation';
+import AuthorImage from '@/components/AuthorImage';
 
 const SkillsSection = () => {
   const containerVariants = {
@@ -185,7 +185,7 @@ const SkillsSection = () => {
           
           <div className="relative z-10 flex flex-col md:flex-row items-center">
             <div className="md:w-1/3 mb-8 md:mb-0 flex justify-center">
-              <RobotAnimation size="sm" />
+              <AuthorImage size="sm" />
             </div>
             
             <div className="md:w-2/3 md:pl-8">
