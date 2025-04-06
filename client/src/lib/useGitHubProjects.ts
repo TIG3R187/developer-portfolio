@@ -31,7 +31,7 @@ const projectImages = [
 
 export const useGitHubProjects = (username: string) => {
   const { data, isLoading, error } = useQuery<GitHubRepo[]>({
-    queryKey: [`https://api.github.com/users/${username}/repos`],
+    queryKey: [`/api/github/${username}/repos`],
     staleTime: 1000 * 60 * 5, // 5 minutes
   });
 
