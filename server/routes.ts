@@ -142,11 +142,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const adminPassword = process.env.ADMIN_PASSWORD;
       
       if (!adminPassword) {
+        console.log('Admin password not configured in environment');
         return res.status(500).json({ 
           error: 'Admin password not configured' 
         });
       }
       
+      console.log('Authenticating with password:', password);
       const isValid = password === adminPassword;
       
       res.json({
