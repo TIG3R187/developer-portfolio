@@ -134,36 +134,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
         message: error instanceof Error ? error.message : 'Unknown error'
       });
     }
-
-  // Admin authentication endpoint
-  app.post('/api/admin/auth', async (req: Request, res: Response) => {
-    try {
-      const { password } = req.body;
-      const adminPassword = process.env.ADMIN_PASSWORD;
-      
-      if (!adminPassword) {
-        console.log('Admin password not configured in environment');
-        return res.status(500).json({ 
-          error: 'Admin password not configured' 
-        });
-      }
-      
-      console.log('Authenticating with password:', password);
-      const isValid = password === adminPassword;
-      
-      res.json({
-        success: isValid,
-        message: isValid ? 'Authentication successful' : 'Invalid password'
-      });
-    } catch (error) {
-      console.error('Error in admin authentication:', error);
-      res.status(500).json({
-        error: 'Authentication failed',
-        message: error instanceof Error ? error.message : 'Unknown error'
-      });
-    }
-  });
-
   });
 
   const httpServer = createServer(app);
