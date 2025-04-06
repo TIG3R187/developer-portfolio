@@ -16,7 +16,7 @@ const AdminPage = () => {
   // In a real application, you would implement proper authentication
   const handleAuth = (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === 'admin123') {
+    if (password === 'your-new-password-here') {
       setIsAuthenticated(true);
       toast({
         title: 'Authenticated',
