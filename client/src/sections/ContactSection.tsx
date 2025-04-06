@@ -204,7 +204,7 @@ const ContactSection = () => {
                     </div>
                     <div>
                       <h4 className="text-sm text-gray-400">Email</h4>
-                      <p className="font-medium">contact@isaacyakubu.com</p>
+                      <p className="font-medium">Iamisaacyakubu@outlook.com</p>
                     </div>
                   </div>
                   
