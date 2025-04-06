@@ -43,10 +43,10 @@ const Header = () => {
     <header className={`sticky top-0 z-50 backdrop-blur-lg border-b border-opacity-10 border-primary transition-all duration-200 ${isScrolled ? 'bg-background/70' : 'bg-transparent'}`}>
       <div className="container mx-auto px-4 py-3 flex justify-between items-center">
         <Link href="/">
-          <a className="text-primary font-orbitron text-xl md:text-2xl font-bold tracking-wider flex items-center">
+          <div className="text-primary font-orbitron text-xl md:text-2xl font-bold tracking-wider flex items-center cursor-pointer">
             <span className="animate-pulse">ISAAC</span>
             <span className="text-white ml-2">YAKUBU</span>
-          </a>
+          </div>
         </Link>
         
         {/* Desktop Navigation */}
