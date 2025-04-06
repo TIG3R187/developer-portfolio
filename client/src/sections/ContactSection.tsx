@@ -27,7 +27,11 @@ const ContactSection = () => {
   // Create a mutation for sending contact form data
   const contactMutation = useMutation({
     mutationFn: (data: ContactFormData) => 
-      apiRequest('POST', '/api/contact', data),
+      apiRequest({
+        method: 'POST',
+        url: '/api/contact',
+        data
+      }),
     onSuccess: () => {
       toast({
         title: "Message Sent!",

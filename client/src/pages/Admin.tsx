@@ -39,7 +39,10 @@ const AdminPage = () => {
 
   // Mutation to mark message as read
   const markAsReadMutation = useMutation({
-    mutationFn: (id: number) => apiRequest('POST', `/api/messages/${id}/read`),
+    mutationFn: (id: number) => apiRequest({
+      method: 'POST',
+      url: `/api/messages/${id}/read`
+    }),
     onSuccess: () => {
       // Invalidate the messages query to refresh the data
       queryClient.invalidateQueries({ queryKey: ['/api/messages'] });

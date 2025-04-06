@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertMessageSchema } from "../shared/schema";
 import { z } from "zod";
+import { chatRequestSchema, generateChatResponse } from "./chatbot";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // GitHub Projects API proxy
@@ -98,6 +99,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error('Error marking message as read:', error);
       res.status(500).json({
         error: 'Failed to mark message as read',
+        message: error instanceof Error ? error.message : 'Unknown error'
+      });
+    }
+  });
+  
+  // AI Chatbot endpoint
+  app.post('/api/chat', async (req: Request, res: Response) => {
+    try {
+      // Validate incoming request
+      const { message, conversationHistory } = chatRequestSchema.parse(req.body);
+      
+      // Generate AI response
+      const response = await generateChatResponse(message, conversationHistory);
+      
+      // Return the response
+      res.json({ 
+        response, 
+        timestamp: new Date().toISOString()
+      });
+    } catch (error) {
+      console.error('Error in chat endpoint:', error);
+      
+      // Handle validation errors
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({
+          error: 'Invalid chat request',
+          details: error.errors
+        });
+      }
+      
+      res.status(500).json({ 
+        error: 'Houston, we have a problem with the AI communication systems!',
         message: error instanceof Error ? error.message : 'Unknown error'
       });
     }
