@@ -2,30 +2,33 @@ import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { FaEnvelope, FaMapMarkerAlt, FaGithub, FaTwitter, FaLinkedin, FaBriefcase, FaRobot } from 'react-icons/fa';
 import { useToast } from '@/hooks/use-toast';
+import { useMutation } from '@tanstack/react-query';
+import { apiRequest } from '@/lib/queryClient';
+import { insertMessageSchema } from '@shared/schema';
+import { z } from 'zod';
+
+// Extend the schema with validation rules
+const contactFormSchema = insertMessageSchema.extend({
+  email: z.string().email("Please enter a valid email address"),
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  message: z.string().min(10, "Message must be at least 10 characters")
+});
+
+type ContactFormData = z.infer<typeof contactFormSchema>;
 
 const ContactSection = () => {
   const { toast } = useToast();
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<ContactFormData>({
     name: '',
     email: '',
     message: ''
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { id, value } = e.target;
-    setFormData((prev) => ({ ...prev, [id]: value }));
-  };
-  
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulating form submission
-    try {
-      // This would be replaced with actual form submission logic
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
+  // Create a mutation for sending contact form data
+  const contactMutation = useMutation({
+    mutationFn: (data: ContactFormData) => 
+      apiRequest('POST', '/api/contact', data),
+    onSuccess: () => {
       toast({
         title: "Message Sent!",
         description: "Thank you for your message. I'll get back to you soon.",
@@ -37,14 +40,48 @@ const ContactSection = () => {
         email: '',
         message: ''
       });
-    } catch (error) {
+    },
+    onError: (error) => {
+      console.error('Contact form submission error:', error);
+      
       toast({
         title: "Error",
         description: "There was an error sending your message. Please try again.",
         variant: "destructive"
       });
-    } finally {
-      setIsSubmitting(false);
+    }
+  });
+  
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { id, value } = e.target;
+    setFormData((prev) => ({ ...prev, [id]: value }));
+  };
+  
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    try {
+      // Validate form data
+      contactFormSchema.parse(formData);
+      
+      // Submit form data
+      contactMutation.mutate(formData);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        // Display validation errors
+        const errorMessage = error.errors.map(err => err.message).join(', ');
+        toast({
+          title: "Validation Error",
+          description: errorMessage,
+          variant: "destructive"
+        });
+      } else {
+        toast({
+          title: "Error",
+          description: "There was an error with your submission. Please try again.",
+          variant: "destructive"
+        });
+      }
     }
   };
 
@@ -128,9 +165,9 @@ const ContactSection = () => {
                   <button 
                     type="submit" 
                     className="w-full py-3 bg-gradient-to-r from-primary to-secondary rounded-lg font-orbitron uppercase tracking-wider hover:shadow-lg hover:shadow-primary/20 transition-all flex justify-center items-center"
-                    disabled={isSubmitting}
+                    disabled={contactMutation.isPending}
                   >
-                    {isSubmitting ? (
+                    {contactMutation.isPending ? (
                       <span className="animate-spin mr-2">
                         <svg className="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>

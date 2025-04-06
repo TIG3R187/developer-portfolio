@@ -81,6 +81,9 @@ const Header = () => {
           >
             Contact
           </button>
+          <Link href="/admin" className="font-orbitron text-sm uppercase tracking-wider hover:text-primary transition-colors">
+            Admin
+          </Link>
         </nav>
 
         {/* Mobile Menu Button */}
@@ -127,6 +130,9 @@ const Header = () => {
             >
               Contact
             </button>
+            <Link href="/admin" className="block w-full text-left font-orbitron text-sm uppercase tracking-wider py-2">
+              Admin
+            </Link>
           </div>
         </div>
       )}
