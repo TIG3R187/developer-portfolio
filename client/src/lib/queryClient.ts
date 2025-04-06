@@ -29,7 +29,13 @@ export const getQueryFn: <T>(options: {
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
   async ({ queryKey }) => {
-    const res = await fetch(queryKey[0] as string, {
+    // Make sure queryKey exists and is an array before trying to access it
+    if (!queryKey || !Array.isArray(queryKey) || queryKey.length === 0) {
+      throw new Error('Invalid query key');
+    }
+    
+    const url = queryKey[0] as string;
+    const res = await fetch(url, {
       credentials: "include",
     });
 
