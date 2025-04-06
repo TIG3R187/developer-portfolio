@@ -1,0 +1,30 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import { storage } from "./storage";
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // GitHub Projects API proxy
+  app.get('/api/github/:username/repos', async (req, res) => {
+    try {
+      const { username } = req.params;
+      const response = await fetch(`https://api.github.com/users/${username}/repos`);
+      
+      if (!response.ok) {
+        throw new Error(`GitHub API responded with ${response.status}: ${response.statusText}`);
+      }
+      
+      const data = await response.json();
+      res.json(data);
+    } catch (error) {
+      console.error('Error fetching GitHub repos:', error);
+      res.status(500).json({ 
+        error: 'Failed to fetch GitHub repositories',
+        message: error instanceof Error ? error.message : 'Unknown error'
+      });
+    }
+  });
+
+  const httpServer = createServer(app);
+
+  return httpServer;
+}
