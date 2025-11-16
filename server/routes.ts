@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertMessageSchema } from "../shared/schema";
 import { z } from "zod";
-import { chatRequestSchema, generateChatResponse } from "./chatbot";
+// import { chatRequestSchema, generateChatResponse } from "./chatbot";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // GitHub Projects API proxy
@@ -108,14 +108,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/chat', async (req: Request, res: Response) => {
     try {
       // Validate incoming request
-      const { message, conversationHistory } = chatRequestSchema.parse(req.body);
+      // const { message, conversationHistory } = chatRequestSchema.parse(req.body);
       
       // Generate AI response
-      const response = await generateChatResponse(message, conversationHistory);
+      // const response = await generateChatResponse(message, conversationHistory);
       
       // Return the response
       res.json({ 
-        response, 
+        Response, 
         timestamp: new Date().toISOString()
       });
     } catch (error) {

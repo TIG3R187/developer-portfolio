@@ -1,0 +1,22 @@
+{
+    "configurations": [
+      {
+        "type": "node",
+        "request": "launch",
+        "name": "Launch Server",
+        "program": "${workspaceFolder}/server/index.ts",
+        "preLaunchTask": "tsc: build - tsconfig.json",
+        "runtimeArgs": ["--loader", "ts-node/esm"],
+        "env": {
+          "NODE_ENV": "development"
+        }
+      },
+      {
+        "type": "chrome",
+        "request": "launch",
+        "name": "Launch Client",
+        "url": "http://localhost:5000",
+        "webRoot": "${workspaceFolder}/client/src"
+      }
+    ]
+  }
