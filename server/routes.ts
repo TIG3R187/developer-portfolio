@@ -7,7 +7,7 @@ import { chatRequestSchema, generateChatResponse } from "./chatbot";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // GitHub Projects API proxy
-  app.get('/api/github/:username/repos', async (req, res) => {
+  app.get('/api/github/:username/repos', async (req: Request, res: Response) => {
     try {
       const { username } = req.params;
       const response = await fetch(`https://api.github.com/users/${username}/repos`);

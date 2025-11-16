@@ -1,4 +1,4 @@
-import { pgTable, text, serial, timestamp, varchar, integer as pgInteger, boolean as pgBoolean } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, timestamp, integer as pgInteger, boolean as pgBoolean } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 import { relations } from "drizzle-orm";
@@ -48,28 +48,28 @@ export const messages = pgTable("messages", {
 });
 
 // Define relations
-export const usersRelations = relations(users, ({ many }) => ({
-  projects: many(projects)
+export const usersRelations = relations(users, (helpers: any) => ({
+  projects: helpers.many(projects)
 }));
 
-export const projectsRelations = relations(projects, ({ one, many }) => ({
-  user: one(users, {
+export const projectsRelations = relations(projects, (helpers: any) => ({
+  user: helpers.one(users, {
     fields: [projects.userId],
     references: [users.id]
   }),
-  technologies: many(projectTechnologies)
+  technologies: helpers.many(projectTechnologies)
 }));
 
-export const technologiesRelations = relations(technologies, ({ many }) => ({
-  projects: many(projectTechnologies)
+export const technologiesRelations = relations(technologies, (helpers: any) => ({
+  projects: helpers.many(projectTechnologies)
 }));
 
-export const projectTechnologiesRelations = relations(projectTechnologies, ({ one }) => ({
-  project: one(projects, {
+export const projectTechnologiesRelations = relations(projectTechnologies, (helpers: any) => ({
+  project: helpers.one(projects, {
     fields: [projectTechnologies.projectId],
     references: [projects.id]
   }),
-  technology: one(technologies, {
+  technology: helpers.one(technologies, {
     fields: [projectTechnologies.technologyId],
     references: [technologies.id]
   })
